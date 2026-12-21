@@ -1,46 +1,52 @@
 // Everything the sections below the hero print: names, date, venue, photos and the gift QR.
 // Comments and trailing commas are allowed. Save the file and the page reloads.
-// (The invitation card itself still has its own copy of the names, date and venue.)
 {
   // The couple and their parents. "initial" is the letter in the cover's gold monogram.
   "groom": {
-    "km": "សុខ ដារ៉ា",
-    "en": "Sok Dara",
-    "initial": "ដ",
-    "father": { "km": "លោក សុខ វណ្ណៈ", "en": "Mr. Sok Vannak" },
-    "mother": { "km": "លោកស្រី ចាន់ ស្រីមុំ", "en": "Mrs. Chan Sreymom" },
+    "km": "សំអាន សុវណ្ណឆវិន្ទ",
+    "en": "Sam An Sovannnchhorvin",
+    // First letter of ឆវិន្ទ: the monogram holds one letter per name
+    "initial": "ឆ",
+    "father": { "km": "លោក ខឹម សំអាន", "en": "Mr. Khem Sam An" },
+    "mother": { "km": "លោកស្រី ម៉ុក សូលី", "en": "Mrs. Mok Soly" },
   },
   "bride": {
-    "km": "សុភ័ក្រ សុគន្ធា",
-    "en": "Sopheak Sokuntha",
+    "km": "ពៅ អ៊ុយស៊ីវម៉ី",
+    "en": "Pov Uysevmey",
+    // First letter of ស៊ីវម៉ី
     "initial": "ស",
-    "father": { "km": "លោក សុភ័ក្រ រិទ្ធី", "en": "Mr. Sopheak Rithy" },
-    "mother": { "km": "លោកស្រី កែវ បុប្ផា", "en": "Mrs. Keo Bopha" },
+    "father": { "km": "លោក ពៅ មៀន", "en": "Mr. Pov Mean" },
+    "mother": { "km": "លោកស្រី ជា ស្រ៊ាង", "en": "Mrs. Chea Sreang" },
   },
 
   // Reception start and end, Phnom Penh time (UTC+7). The countdown, the card's date
   // block and the "Save the date" button read these; keep the text lines below in step.
-  "start": "2027-01-17T17:00:00+07:00",
-  "end": "2027-01-17T22:00:00+07:00",
-  "dateKm": "ថ្ងៃអាទិត្យ ទី១៧ ខែមករា ឆ្នាំ២០២៧",
-  "dateEn": "Sunday, 17 January 2027",
+  // TODO: start and end times not provided yet; 5:00 PM to 10:00 PM is a placeholder.
+  "start": "2027-04-11T17:00:00+07:00",
+  "end": "2027-04-11T22:00:00+07:00",
+  "dateKm": "ថ្ងៃអាទិត្យ ទី១១ ខែមេសា ឆ្នាំ២០២៧",
+  "dateEn": "Sunday, 11 April 2027",
   "timeKm": "វេលាម៉ោង ៥:០០ ល្ងាច",
   "timeEn": "5:00 PM",
 
   "venue": {
-    "km": "មជ្ឈមណ្ឌលពិធីការរំដួល",
-    "en": "Rumdul Ceremony Hall",
-    "addressKm": "រាជធានីភ្នំពេញ",
-    "addressEn": "Phnom Penh, Cambodia",
+    // TODO: no venue name provided; the village from the address stands in for now
+    "km": "ភូមិកន្ទួត",
+    "en": "Kantuot Village",
+    "addressKm": "ភូមិកន្ទួត ឃុំកោងកាង ស្រុកពញាក្រែក ខេត្តត្បូងឃ្មុំ",
+    "addressEn": "Kantuot Village, Koungkang Commune, Ponhea Krek District, Tbung Khmum Province",
     // Short city name printed after the venue on the invitation card
-    "cityKm": "ភ្នំពេញ",
-    "cityEn": "Phnom Penh",
+    "cityKm": "ត្បូងឃ្មុំ",
+    "cityEn": "Tbung Khmum Province",
     // What Google Maps searches for: a place name, an address, or "11.5564,104.9282"
-    "mapQuery": "Phnom Penh, Cambodia",
+    // TODO: no Google Maps link provided; coordinates would pin the venue exactly
+    "mapQuery": "Kantuot Village, Koungkang Commune, Ponhea Krek District, Tbung Khmum Province, Cambodia",
   },
 
   // Order of ceremonies on the inside page of the card, grouped by day.
   //   time: the clock time as printed; period: ព្រឹក (morning), រសៀល (afternoon), ល្ងាច (evening)
+  // Day one is 10 April 2027, day two 11 April 2027.
+  // TODO: ceremonies and times not provided yet; the steps below are the template's.
   "programme": [
     {
       "dayKm": "ថ្ងៃទី១",
@@ -69,24 +75,34 @@
   ],
 
   // Photo prints in the gallery, in order.
-  //   src:   path under /public, e.g. "/gallery/01.jpg". Leave it out to show a placeholder print.
-  //   shape: "portrait" | "landscape" | "square"
+  //   src:     path under /public, e.g. "/gallery/01.jpg". Leave it out to show a placeholder print.
+  //   alt:     what the photo shows, read aloud by screen readers
+  //   caption: optional handwritten line under the print
+  //   shape:   "portrait" (4:5) | "landscape" (5:4) | "square"; the photo is cropped to fit
   "gallery": [
-    { "alt": "The couple at the riverside", "caption": "Riverside, Phnom Penh", "shape": "portrait" },
-    { "alt": "Hands with engagement rings", "caption": "The promise", "shape": "square" },
-    { "alt": "The couple in traditional dress", "caption": "In silk and gold", "shape": "landscape" },
-    { "alt": "Sunset walk", "caption": "Kep at dusk", "shape": "landscape" },
-    { "alt": "Laughing together", "caption": "Always laughing", "shape": "portrait" },
-    { "alt": "Temple steps", "caption": "Where it began", "shape": "square" }
+    { "src": "/gallery/01.jpg", "alt": "The couple in front of a stone Buddha statue", "shape": "portrait" },
+    { "src": "/gallery/02.jpg", "alt": "The couple in front of an old brick temple", "shape": "portrait" },
+    { "src": "/gallery/03.jpg", "alt": "The couple in kimonos under cherry blossoms", "shape": "portrait" },
+    { "src": "/gallery/04.jpg", "alt": "The bride in a pink kimono among cherry blossoms", "shape": "portrait" },
+    { "src": "/gallery/05.jpg", "alt": "The couple in traditional Khmer dress by the moat at Angkor Wat", "shape": "square" },
+    { "src": "/gallery/06.jpg", "alt": "The couple in traditional Khmer dress at Angkor Wat", "shape": "portrait" },
+    { "src": "/gallery/07.jpg", "alt": "The couple in gold ceremonial dress at a traditional ceremony", "shape": "portrait" },
   ],
 
-  // Wedding gift (ចំណងដៃ): one account and its QR.
+  // Wedding gift (ចំណងដៃ): the account holder, the bank, its KHQR and one entry per account.
   //   qr: path under /public to the bank's KHQR image, e.g. "/gift/khqr.png".
   //       Leave it out to show a placeholder. Remove the whole "gift" entry to hide the section.
+  //   accounts: number as the bank prints it; the copy button copies the digits only.
   "gift": {
-    "name": "SOK DARA & SOPHEAK SOKUNTHA",
-    "bank": "ABA Bank",
-    "account": "000 000 000"
+    // The account holder, as on the KHQR (សំអាន សុវណ្ណឆវិន្ទ)
+    "name": "SAM AN SOVANNNCHHORVIN",
+    "bank": "ACLEDA Bank",
+    "accounts": [
+      { "currencyKm": "រៀល", "currencyEn": "KHR", "number": "3461-01700242-15" },
+      { "currencyKm": "ដុល្លារ", "currencyEn": "USD", "number": "3857-01700242-18" },
+    ],
+    // Just the code, cropped from the ACLEDA KHQR card so it scans at phone size
+    "qr": "/gift/khqr.png",
   },
 
   // Background song, looping from the guest's first tap (browsers block sound before that).

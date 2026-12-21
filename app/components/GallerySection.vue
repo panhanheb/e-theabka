@@ -136,16 +136,22 @@ function onTouchEnd(event: TouchEvent) {
 <style scoped>
 /* ---------- Scatter ---------- */
 .gallery {
+  --col-gap: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  gap: clamp(1.25rem, 0.5rem + 3vw, 3rem) clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  gap: clamp(1.25rem, 0.5rem + 3vw, 3rem) var(--col-gap);
   list-style: none;
 }
 
 /* Every other print sits a little lower, so the rows don't read as a grid */
 .print:nth-child(3n + 2) {
   translate: 0 1.5rem;
+}
+
+/* A print alone on the last row sits in the middle, not at the left */
+.print:last-child:nth-child(3n + 1) {
+  grid-column: 2;
 }
 
 .print {
@@ -384,6 +390,16 @@ function onTouchEnd(event: TouchEvent) {
 
   .print:nth-child(even) {
     translate: 0 1rem;
+  }
+
+  .print:last-child:nth-child(3n + 1) {
+    grid-column: auto;
+  }
+
+  .print:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--col-gap)) / 2);
   }
 
   .print__button {

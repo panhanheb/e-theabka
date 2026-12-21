@@ -1,16 +1,19 @@
 <script setup lang="ts">
-// Wedding gift (ចំណងដៃ): one card with the bank QR and a copyable account number.
+// Wedding gift (ចំណងដៃ): one card with the bank QR and a copyable number per account.
 const gift = wedding.gift
-const copied = ref(false)
+// Index of the account just copied, for its tick
+const copied = ref<number | null>(null)
 let resetTimer: ReturnType<typeof setTimeout> | undefined
 
-async function copy() {
-  if (!gift) return
+async function copy(index: number) {
+  const account = gift?.accounts[index]
+  if (!account) return
   try {
-    await navigator.clipboard.writeText(gift.account.replace(/\s/g, ''))
-    copied.value = true
+    // Digits only: banking apps reject the dashes and spaces banks print
+    await navigator.clipboard.writeText(account.number.replace(/\D/g, ''))
+    copied.value = index
     clearTimeout(resetTimer)
-    resetTimer = setTimeout(() => (copied.value = false), 2000)
+    resetTimer = setTimeout(() => (copied.value = null), 2000)
   } catch {
     // Clipboard blocked (e.g. not https): the number is still on the card to copy by hand
   }
@@ -42,21 +45,33 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
           <dd class="gift__name">{{ gift.name }}</dd>
           <dt class="visually-hidden">Bank</dt>
           <dd class="gift__bank">{{ gift.bank }}</dd>
-          <dt class="visually-hidden">Account number</dt>
-          <dd class="gift__number selectable">{{ gift.account }}</dd>
         </dl>
 
-        <button type="button" class="wedding-button" @click="copy">
-          <span class="wedding-button__icon" aria-hidden="true">
-            <svg v-if="copied" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-            <svg v-else viewBox="0 0 24 24">
-              <rect x="8.5" y="8.5" width="11" height="11" rx="1.5" />
-              <path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5" />
-            </svg>
-          </span>
-          <span lang="km">{{ copied ? 'បានចម្លង' : 'ចម្លងលេខគណនី' }}</span>
-          <span class="wedding-button__en" aria-live="polite">{{ copied ? 'Copied' : 'Copy' }}</span>
-        </button>
+        <!-- One block per account (riel, dollar...), each with its own copy button -->
+        <ul class="gift__numbers">
+          <li v-for="(account, a) in gift.accounts" :key="account.number" class="gift__line">
+            <span class="gift__currency">
+              <span lang="km">{{ account.currencyKm }}</span> · {{ account.currencyEn }}
+            </span>
+            <span class="gift__number selectable">{{ account.number }}</span>
+            <button
+              type="button"
+              class="wedding-button"
+              :aria-label="`Copy ${account.currencyEn} account number`"
+              @click="copy(a)"
+            >
+              <span class="wedding-button__icon" aria-hidden="true">
+                <svg v-if="copied === a" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                <svg v-else viewBox="0 0 24 24">
+                  <rect x="8.5" y="8.5" width="11" height="11" rx="1.5" />
+                  <path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5" />
+                </svg>
+              </span>
+              <span lang="km">{{ copied === a ? 'បានចម្លង' : 'ចម្លងលេខគណនី' }}</span>
+              <span class="wedding-button__en" aria-live="polite">{{ copied === a ? 'Copied' : 'Copy' }}</span>
+            </button>
+          </li>
+        </ul>
       </InvitationPaper>
     </div>
   </WeddingSection>
@@ -161,6 +176,37 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
   font-style: italic;
   font-size: clamp(12px, 3.8cqi, 15px);
   color: var(--gold-deep);
+}
+
+.gift__numbers {
+  display: grid;
+  gap: 4cqi;
+  width: 100%;
+  list-style: none;
+}
+
+.gift__line {
+  display: grid;
+  justify-items: center;
+  gap: 1.2cqi;
+}
+
+/* A hairline between accounts */
+.gift__line + .gift__line {
+  padding-top: 4cqi;
+  border-top: 1px solid rgba(168, 134, 66, 0.35);
+}
+
+.gift__currency {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(12px, 3.6cqi, 15px);
+  color: var(--gold-deep);
+}
+
+.gift__currency [lang="km"] {
+  font-family: var(--font-khmer);
+  font-style: normal;
 }
 
 .gift__number {

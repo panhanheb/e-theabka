@@ -281,13 +281,18 @@ function resetTilt() {
               </p>
 
               <div class="detail__couple inside-item" lang="km" style="--i: 3">
+                <!-- Each word is kept whole: a long name wraps at its space, not mid-syllable -->
                 <p>
                   <span class="detail__label">កូនប្រុសនាម</span>
-                  <span class="detail__name">{{ groom.km }}</span>
+                  <span class="detail__name">
+                    <template v-for="(word, w) in groom.km.split(/\s+/)" :key="w">{{ w ? ' ' : '' }}<span class="detail__word">{{ word }}</span></template>
+                  </span>
                 </p>
                 <p>
                   <span class="detail__label">កូនស្រីនាម</span>
-                  <span class="detail__name">{{ bride.km }}</span>
+                  <span class="detail__name">
+                    <template v-for="(word, w) in bride.km.split(/\s+/)" :key="w">{{ w ? ' ' : '' }}<span class="detail__word">{{ word }}</span></template>
+                  </span>
                 </p>
               </div>
 
@@ -317,7 +322,7 @@ function resetTilt() {
               </p>
 
               <p class="detail__script inside-item" style="--i: 8">
-                <span class="nowrap">{{ groom.en }} &amp;</span> <span class="nowrap">{{ bride.en }}</span>
+                <span class="detail__word">{{ groom.en }} &amp;</span> <span class="detail__word">{{ bride.en }}</span>
               </p>
 
               <time class="detail__date inside-item" :datetime="weddingDate.iso" style="--i: 9">
@@ -850,6 +855,8 @@ function resetTilt() {
   line-height: 1.5;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  /* On narrow phones a long name wraps evenly ("Mr. Khem / Sam An"), not with one word left over */
+  text-wrap: balance;
 }
 
 .detail__invite {
@@ -868,12 +875,27 @@ function resetTilt() {
 .detail__couple {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4cqi;
+  grid-template-rows: auto auto;
+  column-gap: 4cqi;
   width: 100%;
 }
 
+/* Labels share one row and names the next, so a name that wraps to two lines
+   leaves both labels level and the other name centred beside it */
 .detail__couple p {
   display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+
+.detail__couple .detail__name {
+  align-self: center;
+}
+
+/* A word (or, in the English script line, a whole name) drops to the next line whole;
+   it only breaks inside, at a space, if it is wider than the line on its own */
+.detail__word {
+  display: inline-block;
 }
 
 .detail__label {
@@ -939,10 +961,6 @@ function resetTilt() {
   background-clip: text;
   color: transparent;
   filter: var(--gold-emboss);
-}
-
-.nowrap {
-  white-space: nowrap;
 }
 
 /* Weekday | DD / YYYY | Month */

@@ -5,7 +5,8 @@ export interface GalleryPhoto {
   /** Path under /public, e.g. '/gallery/01.jpg'. Leave empty to show a placeholder print. */
   src?: string
   alt: string
-  caption: string
+  /** Handwritten line under the print. Leave out for a blank border. */
+  caption?: string
   /** Shape of the print. */
   shape: 'portrait' | 'landscape' | 'square'
 }
@@ -13,7 +14,13 @@ export interface GalleryPhoto {
 export interface GiftAccount {
   name: string
   bank: string
-  account: string
+  /** One entry per account, e.g. a riel and a dollar account at the same bank */
+  accounts: {
+    /** As the bank prints it; the copy button copies the digits only */
+    number: string
+    currencyKm: string
+    currencyEn: string
+  }[]
   /** Path under /public to the bank's KHQR image. Leave empty for a placeholder. */
   qr?: string
 }
